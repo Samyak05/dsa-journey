@@ -12,7 +12,7 @@ def rels(z,p):
     return {r.get('Id'):r.get('Target') for r in ET.fromstring(z.read(q))} if q in z.namelist() else {}
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 for f in ['2.Patterns Practice.xlsx','3.Problems for Revision.xlsx']:
-    z=zipfile.ZipFile(os.path.join('4.practice-sheets',f))
+    z=zipfile.ZipFile(os.path.join('practice-sheets',f))
     ss=[''.join(t.text or '' for t in s.iter('{%s}t'%n['m'])) for s in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si',n)] if 'xl/sharedStrings.xml' in z.namelist() else []
     wr=rels(z,'xl/workbook.xml'); md=[]
     for s in ET.fromstring(z.read('xl/workbook.xml')).find('m:sheets',n):
